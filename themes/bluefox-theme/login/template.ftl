@@ -8,7 +8,7 @@
     <meta name="robots" content="noindex, nofollow" />
 
     <title><#nested "header"> | Blue Fox</title>
-    <link rel="icon" href="${url.resourcesPath}/img/logo.png?v=2.2" type="image/png" />
+    <link rel="icon" href="${url.resourcesPath}/img/logo.png?v=2.3" type="image/png" />
 
     <#-- Google Fonts: Outfit (Display & Títulos), Inter (Corpo & Inputs), Cairo (Árabe), Rubik (Hebraico) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@
     </#if>
     <#if properties.styles?has_content>
         <#list properties.styles?split(' ') as style>
-            <link href="${url.resourcesPath}/${style}?v=2.2" rel="stylesheet" />
+            <link href="${url.resourcesPath}/${style}?v=2.3" rel="stylesheet" />
         </#list>
     </#if>
 
@@ -521,7 +521,7 @@
         <main class="bf-card">
             <header class="bf-card-header">
                 <div class="bf-logo-wrapper">
-                    <img src="${url.resourcesPath}/img/logo.png?v=2.2" alt="Blue Fox Logo" class="bf-logo" />
+                    <img src="${url.resourcesPath}/img/logo.png?v=2.3" alt="Blue Fox Logo" class="bf-logo" />
                 </div>
                 <h1 class="bf-title"><#nested "header"></h1>
                 <p class="bf-subtitle">${msg("bfSubtitle")}</p>
