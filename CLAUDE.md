@@ -29,8 +29,10 @@ themes/bluefox-theme/login/
 | `blue-fox-blog-backend` / `-local` | confidencial (NestJS) | `blog-api.bluefoxglobalgroup.com` / `localhost:8081` |
 | `blue-fox-finance-web` / `-local` | público (Angular) | `finance.bluefoxglobalgroup.com` / `localhost:4200` |
 | `blue-fox-finance-backend` / `-local` | confidencial (NestJS) | `finance-api.bluefoxglobalgroup.com` / `localhost:3000` |
+| `blue-fox-miner-web` / `-local` | público (Angular) | `miner.bluefoxglobalgroup.com` / `localhost:4200` |
+| `blue-fox-miner-backend` / `-local` | confidencial (NestJS) | `miner-api.bluefoxglobalgroup.com` / `localhost:3000` |
 
-Roles do realm: `ROLE_ADMIN`, `ROLE_USER`, `ROLE_AQUARIUM_ADMIN`, `ROLE_AQUARIUM_EDITOR`, `ROLE_AQUARIUM_USER`, `ROLE_FINANCE_ADMIN`, `ROLE_FINANCE_USER`.
+Roles do realm: `ROLE_ADMIN`, `ROLE_USER`, `ROLE_AQUARIUM_ADMIN`, `ROLE_AQUARIUM_EDITOR`, `ROLE_AQUARIUM_USER`, `ROLE_FINANCE_ADMIN`, `ROLE_FINANCE_USER`, `ROLE_MINER_ADMIN`, `ROLE_MINER_MANAGER`, `ROLE_MINER_USER`.
 
 ## Regras
 

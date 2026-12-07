@@ -151,6 +151,33 @@
         "clientRole": false,
         "containerId": "72be61a4-0233-4ce7-bff6-c3d5edc78ed2",
         "attributes": {}
+      },
+      {
+        "id": "116e32b4-aa16-4d44-b84b-b42d3c0e63b0",
+        "name": "ROLE_MINER_USER",
+        "description": "Blue Fox Miner: read-only access (dashboard, analyses, dataset download)",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "72be61a4-0233-4ce7-bff6-c3d5edc78ed2",
+        "attributes": {}
+      },
+      {
+        "id": "72f438a4-b0b1-4d39-8c1e-09fccb14f8dd",
+        "name": "ROLE_MINER_MANAGER",
+        "description": "Blue Fox Miner: curation (search, edit phases, collect, discard, verify)",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "72be61a4-0233-4ce7-bff6-c3d5edc78ed2",
+        "attributes": {}
+      },
+      {
+        "id": "ef82c01f-241b-4d6d-87d3-37552415e56f",
+        "name": "ROLE_MINER_ADMIN",
+        "description": "Blue Fox Miner: everything, including backup restore and user management",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "72be61a4-0233-4ce7-bff6-c3d5edc78ed2",
+        "attributes": {}
       }
     ],
     "client": {
@@ -709,6 +736,50 @@
           "temporary": false
         }
       ],
+      "notBefore": 0,
+      "groups": []
+    },
+    {
+      "id": "444e2fbb-1ff4-47cb-9b9a-a412076e0b39",
+      "username": "service-account-blue-fox-miner-backend",
+      "emailVerified": false,
+      "enabled": true,
+      "createdTimestamp": 1795889120003,
+      "totp": false,
+      "serviceAccountClientId": "blue-fox-miner-backend",
+      "disableableCredentialTypes": [],
+      "requiredActions": [],
+      "realmRoles": [
+        "default-roles-bluefox"
+      ],
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users"
+        ]
+      },
+      "notBefore": 0,
+      "groups": []
+    },
+    {
+      "id": "4fa8f1b8-125f-42df-84ea-c76303eed997",
+      "username": "service-account-blue-fox-miner-backend-local",
+      "emailVerified": false,
+      "enabled": true,
+      "createdTimestamp": 1795889120003,
+      "totp": false,
+      "serviceAccountClientId": "blue-fox-miner-backend-local",
+      "disableableCredentialTypes": [],
+      "requiredActions": [],
+      "realmRoles": [
+        "default-roles-bluefox"
+      ],
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users"
+        ]
+      },
       "notBefore": 0,
       "groups": []
     }
@@ -1531,6 +1602,258 @@
         }
       ],
       "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "roles",
+        "profile",
+        "basic",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "organization",
+        "offline_access",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "id": "753d6638-104c-44f5-a811-248a1cb086d1",
+      "clientId": "blue-fox-miner-web",
+      "name": "Blue Fox Miner Web",
+      "description": "",
+      "rootUrl": "https://miner.bluefoxglobalgroup.com",
+      "adminUrl": "https://miner.bluefoxglobalgroup.com",
+      "baseUrl": "https://miner.bluefoxglobalgroup.com",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [
+        "https://miner.bluefoxglobalgroup.com/*"
+      ],
+      "webOrigins": [
+        "https://miner.bluefoxglobalgroup.com"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": true,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "logout.confirmation.enabled": "false",
+        "standard.token.exchange.enabled": "false",
+        "oauth2.jwt.authorization.grant.enabled": "false",
+        "post.logout.redirect.uris": "https://miner.bluefoxglobalgroup.com/*",
+        "frontchannel.logout.session.required": "true",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "realm_client": "false",
+        "oidc.ciba.grant.enabled": "false",
+        "backchannel.logout.session.required": "true",
+        "display.on.consent.screen": "false",
+        "pkce.code.challenge.method": "S256",
+        "dpop.bound.access.tokens": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "defaultClientScopes": [
+        "web-origins",
+        "bluefox-audiences",
+        "acr",
+        "roles",
+        "profile",
+        "basic",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "organization",
+        "offline_access",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "id": "5c9d12f9-9efb-43aa-b732-f88609e85703",
+      "clientId": "blue-fox-miner-web-local",
+      "name": "Blue Fox Miner Web (local)",
+      "description": "",
+      "rootUrl": "http://localhost:4200",
+      "adminUrl": "http://localhost:4200",
+      "baseUrl": "http://localhost:4200",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [
+        "http://localhost:4200/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": true,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "logout.confirmation.enabled": "false",
+        "standard.token.exchange.enabled": "false",
+        "oauth2.jwt.authorization.grant.enabled": "false",
+        "frontchannel.logout.session.required": "true",
+        "post.logout.redirect.uris": "http://localhost:4200/*",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "realm_client": "false",
+        "oidc.ciba.grant.enabled": "false",
+        "backchannel.logout.session.required": "true",
+        "display.on.consent.screen": "false",
+        "pkce.code.challenge.method": "S256",
+        "dpop.bound.access.tokens": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "defaultClientScopes": [
+        "web-origins",
+        "bluefox-audiences",
+        "acr",
+        "roles",
+        "profile",
+        "basic",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "organization",
+        "offline_access",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "id": "4292ed2f-b8f7-4e8f-a95a-daa2683ae75f",
+      "clientId": "blue-fox-miner-backend",
+      "name": "Blue Fox Miner Backend",
+      "description": "",
+      "rootUrl": "https://miner-api.bluefoxglobalgroup.com",
+      "adminUrl": "https://miner-api.bluefoxglobalgroup.com",
+      "baseUrl": "https://miner-api.bluefoxglobalgroup.com",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "**********",
+      "redirectUris": [
+        "https://miner-api.bluefoxglobalgroup.com/*"
+      ],
+      "webOrigins": [
+        "https://miner-api.bluefoxglobalgroup.com"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "publicClient": false,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "false",
+        "logout.confirmation.enabled": "false",
+        "oidc.ciba.grant.enabled": "false",
+        "client.secret.creation.time": "1795889120",
+        "backchannel.logout.session.required": "true",
+        "standard.token.exchange.enabled": "false",
+        "oauth2.jwt.authorization.grant.enabled": "false",
+        "frontchannel.logout.session.required": "true",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "display.on.consent.screen": "false",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "dpop.bound.access.tokens": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "defaultClientScopes": [
+        "service_account",
+        "web-origins",
+        "acr",
+        "roles",
+        "profile",
+        "basic",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "organization",
+        "offline_access",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "id": "1d4f445e-36fb-441e-bc61-c40e6ad1519f",
+      "clientId": "blue-fox-miner-backend-local",
+      "name": "Blue Fox Miner Backend (local)",
+      "description": "",
+      "rootUrl": "http://localhost:3000",
+      "adminUrl": "http://localhost:3000",
+      "baseUrl": "http://localhost:3000",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "**********",
+      "redirectUris": [
+        "http://localhost:3000/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "publicClient": false,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "false",
+        "logout.confirmation.enabled": "false",
+        "oidc.ciba.grant.enabled": "false",
+        "client.secret.creation.time": "1795889120",
+        "backchannel.logout.session.required": "true",
+        "standard.token.exchange.enabled": "false",
+        "oauth2.jwt.authorization.grant.enabled": "false",
+        "frontchannel.logout.session.required": "true",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "display.on.consent.screen": "false",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "dpop.bound.access.tokens": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "defaultClientScopes": [
+        "service_account",
         "web-origins",
         "acr",
         "roles",
