@@ -474,6 +474,57 @@ body.bf-login-body {
   transform: none;
 }
 
+/* Botão secundário (ex.: Cancelar na troca de senha iniciada pela app) */
+.bf-btn-secondary {
+  width: 100%;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 182, 255, 0.35);
+  background: rgba(11, 19, 43, 0.55);
+  color: #cbd5e1;
+  font-family: var(--font-headers);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.bf-btn-secondary:hover {
+  background: rgba(56, 182, 255, 0.12);
+  border-color: var(--color-brand-light);
+  color: #ffffff;
+}
+
+.bf-form-actions-split {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   Required Actions (troca de senha etc.)
+   -------------------------------------------------------------------------- */
+.bf-form-intro {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.bf-input-wrapper.bf-has-error,
+.bf-input-wrapper.bf-has-error:hover {
+  border-color: var(--color-error);
+}
+
+.bf-input-wrapper.bf-has-error:focus-within {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+}
+
+.bf-input-wrapper.bf-has-error .bf-input-icon {
+  color: #f87171;
+}
+
 /* --------------------------------------------------------------------------
    Registration & Social Logins
    -------------------------------------------------------------------------- */
@@ -835,6 +886,408 @@ body.bf-login-body {
 }
 
 /* --------------------------------------------------------------------------
+   Status Pages (erro, info, página expirada, verificação de e-mail, logout)
+   -------------------------------------------------------------------------- */
+.bf-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.bf-status-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-brand-light);
+  background: rgba(56, 182, 255, 0.12);
+  border: 1px solid rgba(56, 182, 255, 0.35);
+  box-shadow: 0 0 30px rgba(56, 182, 255, 0.2);
+}
+
+.bf-status-icon-success {
+  color: var(--color-success);
+  background: var(--color-success-bg);
+  border-color: var(--color-success-border);
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
+}
+
+.bf-status-icon-warning {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.35);
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.18);
+}
+
+.bf-status-icon-error {
+  color: #f87171;
+  background: var(--color-error-bg);
+  border-color: var(--color-error-border);
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.2);
+}
+
+.bf-status-message {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+  overflow-wrap: anywhere;
+}
+
+.bf-status-detail {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.bf-status-highlight {
+  display: inline-block;
+  max-width: 100%;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  background: rgba(11, 19, 43, 0.75);
+  border: 1px solid rgba(56, 182, 255, 0.3);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.bf-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* Lista de ações obrigatórias (link de "executar ações" enviado pelo admin) */
+.bf-action-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.bf-action-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(11, 19, 43, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: start;
+}
+
+.bf-action-bullet {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--color-brand-light) 0%, var(--color-brand-dark) 100%);
+  color: #ffffff;
+  font-family: var(--font-headers);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Código de rastreio para o suporte (traceId) */
+.bf-trace {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(11, 19, 43, 0.6);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.bf-trace-label {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+}
+
+.bf-trace-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  color: #e2e8f0;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+/* Botões também usados como links (<a>) */
+a.bf-btn-primary,
+a.bf-btn-secondary {
+  text-decoration: none;
+  text-align: center;
+}
+
+.bf-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.bf-link-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Perfil do usuário (user-profile-commons.ftl)
+   -------------------------------------------------------------------------- */
+.bf-required {
+  color: #f87171;
+  margin-inline-start: 3px;
+}
+
+.bf-required-hint {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-top: -6px;
+}
+
+.bf-input-wrapper-noicon .bf-input {
+  padding-left: 14px;
+}
+
+.bf-input-wrapper-readonly {
+  opacity: 0.65;
+}
+
+.bf-input:disabled {
+  cursor: not-allowed;
+}
+
+.bf-input-helper {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.bf-profile-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bf-profile-group-title {
+  font-family: var(--font-headers);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.bf-profile-group-description {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.bf-choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bf-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.bf-choice input {
+  accent-color: var(--color-brand-light);
+  width: 16px;
+  height: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   Fallback para páginas do base sem template próprio (classes kc* mapeadas
+   em theme.properties para estas classes)
+   -------------------------------------------------------------------------- */
+.bf-input-plain {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(11, 19, 43, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.bf-input-plain:hover {
+  border-color: rgba(56, 182, 255, 0.35);
+}
+
+.bf-input-plain:focus {
+  border-color: var(--color-brand-light);
+  background: rgba(11, 19, 43, 0.95);
+  box-shadow: 0 0 0 3px rgba(56, 182, 255, 0.25);
+}
+
+.bf-input-plain[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.bf-input-plain:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+select.bf-input-plain option {
+  background: var(--color-navy-surface);
+  color: #ffffff;
+}
+
+textarea.bf-input-plain {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.bf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bf-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.bf-input-group .bf-input-plain {
+  padding-right: 44px;
+}
+
+.bf-form-options-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bf-form-content .instruction,
+.bf-form-content .bf-form-fallback p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  margin-bottom: 12px;
+}
+
+.bf-form-content a:not([class]) {
+  color: var(--color-brand-light);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.bf-form-content a:not([class]):hover {
+  text-decoration: underline;
+}
+
+.bf-label-row {
+  gap: 4px;
+}
+
+.bf-label-row .required {
+  color: #f87171;
+}
+
+.bf-form-content ol,
+.bf-form-content ul:not([class]) {
+  padding-inline-start: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.bf-form-content ol ul:not([class]) {
+  margin: 6px 0 2px;
+  gap: 4px;
+  color: var(--color-text-secondary);
+}
+
+.bf-form-content input[type="checkbox"],
+.bf-form-content input[type="radio"] {
+  accent-color: var(--color-brand-light);
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin-inline-end: 6px;
+}
+
+.bf-form-content .checkbox label {
+  display: inline-flex;
+  align-items: center;
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* QR code do TOTP */
+#kc-totp-secret-qr-code {
+  display: block;
+  width: 180px;
+  height: 180px;
+  margin: 10px 0 4px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+#kc-totp-secret-key {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+/* Ícones de olho do passwordVisibility.js do base (sem Font Awesome) */
+.bf-icon-eye,
+.bf-icon-eye-off {
+  display: block;
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  -webkit-mask: var(--bf-icon) center / contain no-repeat;
+  mask: var(--bf-icon) center / contain no-repeat;
+}
+
+.bf-icon-eye {
+  --bf-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+}
+
+.bf-icon-eye-off {
+  --bf-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/%3E%3Cline x1='1' y1='1' x2='23' y2='23'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
    Mobile Responsiveness
    -------------------------------------------------------------------------- */
 @media (max-width: 480px) {
@@ -961,3 +1414,24 @@ html[dir="rtl"] .bf-lang-item-text {
   }
 }
 
+/* RTL das telas novas */
+/* !important porque o CSS crítico do template.ftl força o padding do ícone em RTL */
+html[dir="rtl"] .bf-input-wrapper-noicon .bf-input {
+  padding-right: 14px !important;
+}
+
+/* Campos de senha do base ficam em dir="ltr": o olho continua à direita */
+html[dir="rtl"] .bf-input-group[dir="ltr"] .bf-password-toggle {
+  left: auto !important;
+  right: 12px !important;
+}
+
+html[dir="rtl"] .bf-input-group:not([dir="ltr"]) .bf-input-plain {
+  padding-right: 14px;
+  padding-left: 44px;
+}
+
+/* Setas de "avançar/voltar" apontam para o outro lado em RTL */
+html[dir="rtl"] .bf-icon-arrow {
+  transform: scaleX(-1);
+}
