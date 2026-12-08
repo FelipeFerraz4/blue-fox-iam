@@ -59,9 +59,12 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.
   - `blue-fox-finance-backend` / `blue-fox-finance-backend-local`: (Confidential - NestJS)
   - `blue-fox-miner-web` / `blue-fox-miner-web-local`: (Public - Angular)
   - `blue-fox-miner-backend` / `blue-fox-miner-backend-local`: (Confidential - NestJS)
+  - `blue-fox-concursos-web` / `blue-fox-concursos-web-local`: (Public - Angular)
+  - `blue-fox-concursos-backend` / `blue-fox-concursos-backend-local`: (Confidential - NestJS, service account)
 - **Roles:**
   - `ROLE_ADMIN`: Administrador global do grupo Blue Fox.
   - `ROLE_USER`: Usuário geral autenticado.
   - `ROLE_AQUARIUM_ADMIN` / `ROLE_AQUARIUM_EDITOR` / `ROLE_AQUARIUM_USER`: Gestão de artigos e conteúdos do Aquarismo.
   - `ROLE_FINANCE_ADMIN` / `ROLE_FINANCE_USER`: Gestão de transações e relatórios financeiros.
   - `ROLE_MINER_ADMIN` / `ROLE_MINER_MANAGER` / `ROLE_MINER_USER`: Blue Fox Miner (curadoria do dataset Git Workflows in the Wild): admin, curadoria e só leitura.
+  - `ROLE_QUIZ_ADMIN` / `ROLE_QUIZ_EDITOR` / `ROLE_QUIZ_USER`: Blue Fox Concursos (banco de questões e simulados): admin, importação/edição de questões e uso (simulados).
