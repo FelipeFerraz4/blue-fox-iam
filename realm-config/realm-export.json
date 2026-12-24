@@ -178,6 +178,33 @@
         "clientRole": false,
         "containerId": "72be61a4-0233-4ce7-bff6-c3d5edc78ed2",
         "attributes": {}
+      },
+      {
+        "id": "3382a5fd-82d0-4fec-a1f1-29de0fd651da",
+        "name": "ROLE_QUIZ_ADMIN",
+        "description": "Concursos: administra usuários, cadastros e aprova lotes de questões",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "72be61a4-0233-4ce7-bff6-c3d5edc78ed2",
+        "attributes": {}
+      },
+      {
+        "id": "e75e369c-262a-4107-996d-8cabb4871410",
+        "name": "ROLE_QUIZ_EDITOR",
+        "description": "Concursos: importa provas (lotes vão para aprovação) e faz simulados",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "72be61a4-0233-4ce7-bff6-c3d5edc78ed2",
+        "attributes": {}
+      },
+      {
+        "id": "2daf32ae-af2f-49c5-b06a-50691ff2fab2",
+        "name": "ROLE_QUIZ_USER",
+        "description": "Concursos: faz simulados",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "72be61a4-0233-4ce7-bff6-c3d5edc78ed2",
+        "attributes": {}
       }
     ],
     "client": {
@@ -726,7 +753,8 @@
         "ROLE_FINANCE_ADMIN",
         "ROLE_FINANCE_USER",
         "ROLE_AQUARIUM_ADMIN",
-        "ROLE_AQUARIUM_EDITOR"
+        "ROLE_AQUARIUM_EDITOR",
+        "ROLE_QUIZ_ADMIN"
       ],
       "clientRoles": {},
       "credentials": [
@@ -769,6 +797,50 @@
       "createdTimestamp": 1795889120003,
       "totp": false,
       "serviceAccountClientId": "blue-fox-miner-backend-local",
+      "disableableCredentialTypes": [],
+      "requiredActions": [],
+      "realmRoles": [
+        "default-roles-bluefox"
+      ],
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users"
+        ]
+      },
+      "notBefore": 0,
+      "groups": []
+    },
+    {
+      "id": "66c120fb-112a-4a6e-b828-540875bd3e34",
+      "username": "service-account-blue-fox-concursos-backend",
+      "emailVerified": false,
+      "enabled": true,
+      "createdTimestamp": 1796681513876,
+      "totp": false,
+      "serviceAccountClientId": "blue-fox-concursos-backend",
+      "disableableCredentialTypes": [],
+      "requiredActions": [],
+      "realmRoles": [
+        "default-roles-bluefox"
+      ],
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users"
+        ]
+      },
+      "notBefore": 0,
+      "groups": []
+    },
+    {
+      "id": "33f9b325-38e2-4324-8329-9c4e7e59f150",
+      "username": "service-account-blue-fox-concursos-backend-local",
+      "emailVerified": false,
+      "enabled": true,
+      "createdTimestamp": 1796681513876,
+      "totp": false,
+      "serviceAccountClientId": "blue-fox-concursos-backend-local",
       "disableableCredentialTypes": [],
       "requiredActions": [],
       "realmRoles": [
@@ -1840,6 +1912,258 @@
         "logout.confirmation.enabled": "false",
         "oidc.ciba.grant.enabled": "false",
         "client.secret.creation.time": "1795889120",
+        "backchannel.logout.session.required": "true",
+        "standard.token.exchange.enabled": "false",
+        "oauth2.jwt.authorization.grant.enabled": "false",
+        "frontchannel.logout.session.required": "true",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "display.on.consent.screen": "false",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "dpop.bound.access.tokens": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "defaultClientScopes": [
+        "service_account",
+        "web-origins",
+        "acr",
+        "roles",
+        "profile",
+        "basic",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "organization",
+        "offline_access",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "id": "1aeba184-deef-4857-8a36-ced831f24c23",
+      "clientId": "blue-fox-concursos-web",
+      "name": "Blue Fox Concursos Web",
+      "description": "",
+      "rootUrl": "https://concursos.bluefoxglobalgroup.com",
+      "adminUrl": "https://concursos.bluefoxglobalgroup.com",
+      "baseUrl": "https://concursos.bluefoxglobalgroup.com",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [
+        "https://concursos.bluefoxglobalgroup.com/*"
+      ],
+      "webOrigins": [
+        "https://concursos.bluefoxglobalgroup.com"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": true,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "logout.confirmation.enabled": "false",
+        "standard.token.exchange.enabled": "false",
+        "oauth2.jwt.authorization.grant.enabled": "false",
+        "post.logout.redirect.uris": "https://concursos.bluefoxglobalgroup.com/*",
+        "frontchannel.logout.session.required": "true",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "realm_client": "false",
+        "oidc.ciba.grant.enabled": "false",
+        "backchannel.logout.session.required": "true",
+        "display.on.consent.screen": "false",
+        "pkce.code.challenge.method": "S256",
+        "dpop.bound.access.tokens": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "defaultClientScopes": [
+        "web-origins",
+        "bluefox-audiences",
+        "acr",
+        "roles",
+        "profile",
+        "basic",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "organization",
+        "offline_access",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "id": "0b257f71-46d9-4752-8c73-606af4009c63",
+      "clientId": "blue-fox-concursos-web-local",
+      "name": "Blue Fox Concursos Web Local",
+      "description": "",
+      "rootUrl": "http://localhost:4300",
+      "adminUrl": "http://localhost:4300",
+      "baseUrl": "http://localhost:4300",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [
+        "http://localhost:4300/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4300"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": true,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "logout.confirmation.enabled": "false",
+        "standard.token.exchange.enabled": "false",
+        "oauth2.jwt.authorization.grant.enabled": "false",
+        "frontchannel.logout.session.required": "true",
+        "post.logout.redirect.uris": "http://localhost:4300/*",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "realm_client": "false",
+        "oidc.ciba.grant.enabled": "false",
+        "backchannel.logout.session.required": "true",
+        "display.on.consent.screen": "false",
+        "pkce.code.challenge.method": "S256",
+        "dpop.bound.access.tokens": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "defaultClientScopes": [
+        "web-origins",
+        "bluefox-audiences",
+        "acr",
+        "roles",
+        "profile",
+        "basic",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "organization",
+        "offline_access",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "id": "cfffc003-9c0b-4a95-9e2b-e764de49c1da",
+      "clientId": "blue-fox-concursos-backend",
+      "name": "Blue Fox Concursos Backend",
+      "description": "",
+      "rootUrl": "https://concursos.bluefoxglobalgroup.com",
+      "adminUrl": "https://concursos.bluefoxglobalgroup.com",
+      "baseUrl": "https://concursos.bluefoxglobalgroup.com",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "**********",
+      "redirectUris": [
+        "https://concursos.bluefoxglobalgroup.com/*"
+      ],
+      "webOrigins": [
+        "https://concursos.bluefoxglobalgroup.com"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "publicClient": false,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "false",
+        "logout.confirmation.enabled": "false",
+        "oidc.ciba.grant.enabled": "false",
+        "client.secret.creation.time": "1796681513",
+        "backchannel.logout.session.required": "true",
+        "standard.token.exchange.enabled": "false",
+        "oauth2.jwt.authorization.grant.enabled": "false",
+        "frontchannel.logout.session.required": "true",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "display.on.consent.screen": "false",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "dpop.bound.access.tokens": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "defaultClientScopes": [
+        "service_account",
+        "web-origins",
+        "acr",
+        "roles",
+        "profile",
+        "basic",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "organization",
+        "offline_access",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "id": "823972c9-cb01-42f4-ad9a-50adddf35885",
+      "clientId": "blue-fox-concursos-backend-local",
+      "name": "Blue Fox Concursos Backend Local",
+      "description": "",
+      "rootUrl": "http://localhost:3002",
+      "adminUrl": "http://localhost:3002",
+      "baseUrl": "http://localhost:3002",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "**********",
+      "redirectUris": [
+        "http://localhost:3002/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3002"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "publicClient": false,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "false",
+        "logout.confirmation.enabled": "false",
+        "oidc.ciba.grant.enabled": "false",
+        "client.secret.creation.time": "1796681513",
         "backchannel.logout.session.required": "true",
         "standard.token.exchange.enabled": "false",
         "oauth2.jwt.authorization.grant.enabled": "false",
